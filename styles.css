@@ -1,0 +1,184 @@
+/* Caixa de alerta exibida no topo da página */
+
+#alerta-extensao-prazo {
+  box-sizing: border-box;
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 2147483647;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: min(700px, calc(100vw - 40px));
+  padding: 16px 18px;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.30);
+
+  opacity: 0;
+  transform: translate(-50%, -30px);
+
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+#alerta-extensao-prazo.alerta-prazo--visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Aviso amarelo: prazo vence hoje */
+
+.alerta-prazo--hoje {
+  color: #4a3500;
+  background-color: #ffd54f;
+  border: 2px solid #d79500;
+}
+
+/* Aviso vermelho: prazo vencido */
+
+.alerta-prazo--vencido {
+  color: #ffffff;
+  background-color: #c62828;
+  border: 2px solid #810000;
+}
+
+.alerta-prazo__icone {
+  box-sizing: border-box;
+
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: inherit;
+  font-size: 27px;
+  font-weight: 700;
+
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.alerta-prazo__conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+
+  color: inherit;
+}
+
+.alerta-prazo__conteudo strong {
+  color: inherit;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.alerta-prazo__conteudo span {
+  color: inherit;
+  font-size: 14px;
+}
+
+.alerta-prazo__fechar {
+  box-sizing: border-box;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  color: inherit;
+  font-size: 28px;
+  line-height: 30px;
+  text-align: center;
+
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.alerta-prazo__fechar:hover {
+  background-color: rgba(0, 0, 0, 0.13);
+}
+
+/* Destaque amarelo aplicado diretamente na data */
+
+.prazo-entrega-hoje {
+  display: inline-block !important;
+  padding: 5px 9px !important;
+
+  color: #4a3500 !important;
+  font-weight: 700 !important;
+
+  background-color: #fff3b0 !important;
+  border: 2px solid #e1a100 !important;
+  border-radius: 6px !important;
+
+  box-shadow:
+    0 0 0 4px rgba(225, 161, 0, 0.20) !important;
+}
+
+/* Destaque vermelho aplicado diretamente na data */
+
+.prazo-entrega-vencido {
+  display: inline-block !important;
+  padding: 5px 9px !important;
+
+  color: #ffffff !important;
+  font-weight: 700 !important;
+
+  background-color: #c62828 !important;
+  border: 2px solid #810000 !important;
+  border-radius: 6px !important;
+
+  box-shadow:
+    0 0 0 4px rgba(198, 40, 40, 0.20) !important;
+
+  animation: pulsar-prazo-vencido 1.5s ease-in-out 3;
+}
+
+@keyframes pulsar-prazo-vencido {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 4px rgba(198, 40, 40, 0.20);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 9px rgba(198, 40, 40, 0.08);
+  }
+}
+
+/* Correcao do icone do alerta superior - v1.5.2 */
+#alerta-extensao-prazo .alerta-prazo__icone {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  font-size: 27px !important;
+  line-height: 40px !important;
+  text-align: center !important;
+}
+
+#alerta-extensao-prazo .alerta-prazo__conteudo {
+  min-width: 0 !important;
+}
+
+#alerta-extensao-prazo .alerta-prazo__conteudo strong,
+#alerta-extensao-prazo .alerta-prazo__conteudo span {
+  overflow-wrap: anywhere !important;
+}

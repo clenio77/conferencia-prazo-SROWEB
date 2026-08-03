@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Alerta de Prazo de Entrega",
+  "version": "1.5.2",
+  "description": "Resumo operacional com contadores, filtros, copia de pendentes, repeticao de erros e exportacao CSV.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://sroweb.correios.com.br/*",
+    "https://srointranet.correios.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sroweb.correios.com.br/*"
+      ],
+      "js": [
+        "content.js",
+        "content-loec.js"
+      ],
+      "css": [
+        "styles.css",
+        "styles-loec.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://srointranet.correios.com.br/*"
+      ],
+      "js": [
+        "content-rastreamento.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
